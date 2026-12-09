@@ -10,7 +10,7 @@ const FLAG = /[\u{1F1E6}-\u{1F1FF}]{2}/u;
 const MAIN_REGIONS = "🇨🇳|🇭🇰|🇲🇴|🇹🇼|🇸🇬|🇯🇵|🇺🇸|🇺🇲|中国|香港|台湾|臺灣|澳门|澳門|新加坡|日本|美国|美國|China|Hong[ -]?Kong|Taiwan|Macao|Singapore|Japan|USA|America|United[ -]?States";
 
 const G = {
-  main: "✈️ ‍起飞", ai: "💡 ‍US-AI", ms: "Ⓜ️ 微软",
+  main: "✈️ ‍起飞", ai: "💡 ‍US-AI", ms: "Ⓜ️ 微软", entertainment: "外网娱乐",
   auto: "⚡ ‍低延迟", balance: "🔀 ‍负载均衡", manual: "👆🏻 ‍指定",
   inside: "🛩️ ‍墙内", ad: "🆎 ‍广告", final: "🌐 ‍未知站点",
   hk: "🇭🇰 ‍香港", tw: "🇹🇼 ‍台湾", cn: "🇨🇳 ‍中国",
@@ -871,6 +871,7 @@ const PROVIDERS = [
   ["app_activation", BASE + "LM-Firefly/Rules/refs/heads/master/Special/App-Activation.list", G.ad],
   ["ai", OWN + "AI.list", G.ai],
   ["microsoft", OWN + "Microsoft.list", G.ms],
+  ["entertainment", OWN + "Entertainment.list", G.entertainment],
   ["proxy", OWN + "Proxy.list", G.main],
   ["china_domain", ACL + "ChinaDomain.list", G.inside],
   ["china_ip", ACL + "ChinaCompanyIp.list", G.inside],
@@ -955,7 +956,7 @@ const main = (config) => {
   const manualAvailable = (keys) => keys.filter((key) => hasProviders || region[key].length).map((key) => G["m" + key]);
   addSelect(groups, G.main, [G.auto, G.balance, ...available(["hk", "tw", "cn", "sg", "jp", "us", "other"]), G.manual, ...manualAvailable(["hk", "tw", "cn", "sg", "jp", "us", "other"]), "DIRECT"]);
   const serviceChoices = ["us", "other", "hk", "tw", "sg", "jp"];
-  for (const service of [G.ai, G.ms]) {
+  for (const service of [G.ai, G.ms, G.entertainment]) {
     const choices = [...available(serviceChoices), ...manualAvailable(serviceChoices), G.manual, G.main, G.inside];
     addSelect(groups, service, [service === G.ms ? "DIRECT" : G.main, ...choices]);
   }
